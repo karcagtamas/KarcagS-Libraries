@@ -1,4 +1,6 @@
 using System.Linq.Expressions;
+using System.Reflection;
+using System.Text.RegularExpressions;
 using KarcagS.API.Table.Configurations;
 using KarcagS.Shared.Common;
 using KarcagS.Shared.Enums;
@@ -99,7 +101,7 @@ public class Neo4jListTableDataSource<T, TKey> : AutoListTableDataSource<T, TKey
     {
         ObjectHelper.WhenNotNull(query.TextFilter, filter =>
         {
-            if (ObjectHelper.IsEmpty(TextFilteredColumns)) return;
+            if (ObjectHelper.IsEmpty(TextFilteredColumns) || string.IsNullOrWhiteSpace(filter)) return;
 
             var activeColumns = configuration.Columns
                 .Where(col => TextFilteredColumns.Contains(col.Key) && !string.IsNullOrWhiteSpace(col.OrderBy))
@@ -107,11 +109,19 @@ public class Neo4jListTableDataSource<T, TKey> : AutoListTableDataSource<T, TKey
 
             if (activeColumns.Count == 0) return;
 
-            var cypherExpressions =
-                activeColumns.Select(col => $"{AliasPrefix}.{string.Join(".", col.OrderBy.Split('.'))} =~ $regexFilter");
-            queryBuilder = (ICypherFluentQuery<T>)queryBuilder
-                .Where(string.Join(" OR ", cypherExpressions))
-                .WithParam("regexFilter", $"(?i).*{filter}.*");
+            var cypherExpressions = activeColumns.Select(col =>
+            {
+                var path = NormalizeCypherPath(col.OrderBy);
+                return $"{AliasPrefix}.{path} =~ $regexFilter";
+            });
+
+            var combinedClause = $"({string.Join(" OR ", cypherExpressions)})";
+            var escapedFilter = Regex.Escape(filter);
+
+            queryBuilder = queryBuilder
+                .With("*")
+                .Where(combinedClause)
+                .WithParam("regexFilter", $"(?i).*{escapedFilter}.*");
         });
 
         return queryBuilder;
@@ -120,7 +130,10 @@ public class Neo4jListTableDataSource<T, TKey> : AutoListTableDataSource<T, TKey
     private string ExtractCypherPropertyPath(Expression<Func<T, object?>> expression)
     {
         Expression? body = expression.Body;
-        if (body is UnaryExpression { NodeType: ExpressionType.Convert } unary) body = unary.Operand;
+        if (body is UnaryExpression { NodeType: ExpressionType.Convert } unary)
+        {
+            body = unary.Operand;
+        }
 
         var parts = new List<string>();
         while (body is MemberExpression member)
@@ -131,6 +144,33 @@ public class Neo4jListTableDataSource<T, TKey> : AutoListTableDataSource<T, TKey
 
         if (parts.Count == 0) return $"{AliasPrefix}.Id";
         parts.Reverse();
-        return $"{AliasPrefix}.{string.Join(".", parts)}";
+
+        var normalizedPath = NormalizeCypherPath(string.Join(".", parts));
+        return $"{AliasPrefix}.{normalizedPath}";
+    }
+
+    private string NormalizeCypherPath(string rawPath)
+    {
+        var segments = rawPath.Split('.').ToList();
+
+        if (segments.Count > 1)
+        {
+            var firstSegment = segments[0];
+
+            if (firstSegment.Equals(AliasPrefix, StringComparison.OrdinalIgnoreCase))
+            {
+                segments.RemoveAt(0);
+            }
+            else
+            {
+                var prop = typeof(T).GetProperty(firstSegment, BindingFlags.Public | BindingFlags.Instance | BindingFlags.IgnoreCase);
+                if (prop != null && prop.PropertyType.IsClass && prop.PropertyType != typeof(string))
+                {
+                    segments.RemoveAt(0);
+                }
+            }
+        }
+
+        return string.Join(".", segments);
     }
 }
