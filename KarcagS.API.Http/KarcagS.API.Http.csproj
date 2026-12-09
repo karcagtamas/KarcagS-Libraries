@@ -6,22 +6,22 @@
         <Nullable>enable</Nullable>
         <Title>KarcagS API HTTP Library</Title>
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-        <PackageVersion>7.1.3</PackageVersion>
-        <AssemblyVersion>7.1.3</AssemblyVersion>
-        <FileVersion>7.1.3</FileVersion>
+        <PackageVersion>8.0.0</PackageVersion>
+        <AssemblyVersion>8.0.0</AssemblyVersion>
+        <FileVersion>8.0.0</FileVersion>
     </PropertyGroup>
 
     <ItemGroup>
-        <FrameworkReference Include="Microsoft.AspNetCore.App" />
+        <FrameworkReference Include="Microsoft.AspNetCore.App"/>
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.4"/>
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\KarcagS.API.Shared\KarcagS.API.Shared.csproj" />
-        <ProjectReference Include="..\KarcagS.Shared\KarcagS.Shared.csproj" />
+        <ProjectReference Include="..\KarcagS.API.Shared\KarcagS.API.Shared.csproj"/>
+        <ProjectReference Include="..\KarcagS.Shared\KarcagS.Shared.csproj"/>
     </ItemGroup>
 
     <PropertyGroup>
@@ -30,7 +30,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <None Include="README.md" Pack="true" PackagePath="\" />
-        <None Include="LICENSE.txt" Pack="true" PackagePath="\" />
+        <None Include="README.md" Pack="true" PackagePath="\"/>
+        <None Include="LICENSE.txt" Pack="true" PackagePath="\"/>
     </ItemGroup>
 </Project>
