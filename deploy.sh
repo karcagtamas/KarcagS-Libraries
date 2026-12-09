@@ -4,7 +4,7 @@ if [ "$3" = "minimal" ]; then
     echo "Minimal deployment is enabled"
 else
     dotnet restore
-    dotent build -c Release --no-restore
+    dotnet build -c Release --no-restore
     dotnet pack -c Release --no-build --output ./nupkgs
 fi
 
