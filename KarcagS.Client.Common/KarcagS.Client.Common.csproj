@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <OutputType>Library</OutputType>
@@ -16,10 +16,6 @@
     <ItemGroup>
         <ProjectReference Include="..\KarcagS.Http\KarcagS.Http.csproj" />
         <ProjectReference Include="..\KarcagS.Shared\KarcagS.Shared.csproj" />
-    </ItemGroup>
-
-    <ItemGroup>
-        <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.14" />
     </ItemGroup>
 
     <PropertyGroup>

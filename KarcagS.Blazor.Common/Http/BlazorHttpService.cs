@@ -31,9 +31,16 @@ public class BlazorHttpService(
 
     protected override bool Download(ExportResult result)
     {
-        if (jsRuntime is IJSInProcessRuntime processRuntime)
+        if (jsRuntime is not IJSInProcessRuntime processRuntime) return true;
+
+        try
         {
             processRuntime.InvokeVoid("manageDownload", result.FileName, result.ContentType, result.Content);
+        }
+        catch (Exception e)
+        {
+            Console.Error.WriteLine("Error downloading: " + e.Message);
+            return false;
         }
 
         return true;

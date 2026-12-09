@@ -1,6 +1,26 @@
 @using System.Linq.Expressions
 
-<MudTextField T="string?" Value="Value" ValueChanged="ValueChanged" Style="@Style" Class="@Class" Variant="Variant.Outlined" Margin="Margin.Dense" Clearable="Clearable" Placeholder="@Placeholder" Label="@Label" TextChanged="TextChanged" For="For" Required="Required" FullWidth="FullWidth" Lines="Lines" InputType="FieldType" AdornmentIcon="@AdornmentIcon" OnAdornmentClick="OnAdornmentClick" Adornment="Adornment.End" Disabled="Disabled" ReadOnly="ReadOnly"/>
+<MudTextField T="string"
+              Value="Value"
+              ValueChanged="ValueChanged"
+              Style="@Style"
+              Class="@Class"
+              Variant="Variant.Outlined"
+              Margin="Margin.Dense"
+              Clearable="Clearable"
+              Placeholder="@Placeholder"
+              Label="@Label"
+              TextChanged="@TextChanged"
+              For="For"
+              Required="Required"
+              FullWidth="FullWidth"
+              Lines="Lines"
+              InputType="FieldType"
+              AdornmentIcon="@AdornmentIcon"
+              OnAdornmentClick="OnAdornmentClick"
+              Adornment="Adornment.End"
+              Disabled="Disabled"
+              ReadOnly="ReadOnly"/>
 
 @code {
 
@@ -41,7 +61,7 @@
     public EventCallback<string?> ValueChanged { get; set; }
 
     [Parameter]
-    public EventCallback<string> TextChanged { get; set; }
+    public EventCallback<string?> TextChanged { get; set; }
 
     [Parameter]
     public Expression<Func<string?>>? For { get; set; }

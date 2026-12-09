@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <Title>KarcagS API Export Library</Title>
@@ -18,7 +18,7 @@
     <ItemGroup>
       <PackageReference Include="ClosedXML" Version="0.105.1" />
       <PackageReference Include="DinkToPdf" Version="1.0.8" />
-      <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.14" />
+      <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.1" />
     </ItemGroup>
 
     <PropertyGroup>

@@ -1,9 +1,24 @@
 ﻿@using System.Linq.Expressions;
 @typeparam T
 
-<MudNumericField T="T" Value="Value" ValueChanged="ValueChanged" Variant="Variant.Outlined" Margin="Margin.Dense" Class="@Class" Style="@Style" Placeholder="@Placeholder" Label="@Label" For="For" Disabled="Disabled" ReadOnly="ReadOnly" Required="Required" FullWidth="FullWidth" Clearable="Clearable" />
+<MudNumericField T="T"
+                 Value="Value"
+                 ValueChanged="ValueChanged"
+                 Variant="Variant.Outlined"
+                 Margin="Margin.Dense"
+                 Class="@Class"
+                 Style="@Style"
+                 Placeholder="@Placeholder"
+                 Label="@Label"
+                 For="For"
+                 Disabled="Disabled"
+                 ReadOnly="ReadOnly"
+                 Required="Required"
+                 FullWidth="FullWidth"
+                 Clearable="Clearable"/>
 
 @code {
+
     [Parameter, EditorRequired]
     public required string Label { get; set; } = null!;
 
@@ -20,7 +35,7 @@
     public T Value { get; set; } = default!;
 
     [Parameter]
-    public EventCallback<T> ValueChanged { get; set; }
+    public EventCallback<T?> ValueChanged { get; set; }
 
     [Parameter]
     public Expression<Func<T>>? For { get; set; }
@@ -39,4 +54,5 @@
 
     [Parameter]
     public bool Clearable { get; set; }
+
 }

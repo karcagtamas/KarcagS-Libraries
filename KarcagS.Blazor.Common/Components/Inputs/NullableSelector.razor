@@ -3,13 +3,29 @@
 @typeparam T
 @typeparam TItem
 
-<MudSelect T="T?" Label="@Label" Placeholder="@Placeholder" Style="@Style" Class="@Class" Dense Margin="Margin.Dense" Variant="Variant.Outlined" Clearable="Clearable" FullWidth="FullWidth" Required="Required" Value="Value" ValueChanged="ValueChanged" For="For">
-    <MudSelectItem T="T?" Value="default(T?)">
+<MudSelect T="T"
+           Label="@Label"
+           Placeholder="@Placeholder"
+           Style="@Style"
+           Class="@Class"
+           Dense
+           Margin="Margin.Dense"
+           Variant="Variant.Outlined"
+           Clearable="Clearable"
+           FullWidth="FullWidth"
+           Required="Required"
+           Value="Value"
+           ValueChanged="ValueChanged"
+           For="For">
+    <MudSelectItem T="T"
+                   Value="default">
         -
     </MudSelectItem>
     @foreach (var item in Items)
     {
-        <MudSelectItem @key="KeyGetter(item)" T="T?" Value="KeyGetter(item)">
+        <MudSelectItem @key="KeyGetter(item)"
+                       T="T"
+                       Value="KeyGetter(item)">
             @SelectItem(item)
         </MudSelectItem>
     }

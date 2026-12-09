@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <Title>KarcagS API Mongo Library</Title>
@@ -22,8 +22,8 @@
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="AutoMapper" Version="16.2.0" />
-      <PackageReference Include="MongoDB.Driver" Version="3.13.0" />
+      <PackageReference Include="AutoMapper" Version="17.0.0" />
+      <PackageReference Include="MongoDB.Driver" Version="3.14.1" />
     </ItemGroup>
 
     <PropertyGroup>

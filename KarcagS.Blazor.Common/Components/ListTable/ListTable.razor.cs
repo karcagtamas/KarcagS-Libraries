@@ -25,10 +25,8 @@ public partial class ListTable<T, TKey> : ComponentBase where T : class, IIdenti
     protected override async Task OnInitializedAsync()
     {
         Loading = true;
-        StateHasChanged();
         await DataSource.Init(this);
         Loading = false;
-        StateHasChanged();
     }
 
     protected override Task OnAfterRenderAsync(bool firstRender)

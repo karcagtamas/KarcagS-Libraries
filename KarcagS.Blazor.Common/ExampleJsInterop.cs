@@ -11,18 +11,42 @@ namespace KarcagS.Blazor.Common
 
     public class ExampleJsInterop : IAsyncDisposable
     {
-        private readonly Lazy<Task<IJSObjectReference>> moduleTask;
+        private readonly Lazy<Task<IJSObjectReference?>> moduleTask;
 
         public ExampleJsInterop(IJSRuntime jsRuntime)
         {
-            moduleTask = new(() => jsRuntime.InvokeAsync<IJSObjectReference>(
-               "import", "./_content/KarcagS.Blazor.Common/exampleJsInterop.js").AsTask());
+            moduleTask = new(async () =>
+            {
+                try
+                {
+                    return await jsRuntime.InvokeAsync<IJSObjectReference>(
+                        "import", "./_content/KarcagS.Blazor.Common/exampleJsInterop.js");
+                }
+                catch (Exception ex) when (ex is JSException or JSDisconnectedException or InvalidOperationException)
+                {
+                    return null;
+                }
+            });
         }
 
         public async ValueTask<string> Prompt(string message)
         {
             var module = await moduleTask.Value;
-            return await module.InvokeAsync<string>("showPrompt", message);
+
+            if (module is null)
+            {
+                return string.Empty;
+            }
+
+            try
+            {
+                return await module.InvokeAsync<string>("showPrompt", message);
+            }
+            catch (Exception e)
+            {
+                await Console.Error.WriteLineAsync(e.Message);
+                return string.Empty;
+            }
         }
 
         public async ValueTask DisposeAsync()
@@ -30,7 +54,10 @@ namespace KarcagS.Blazor.Common
             if (moduleTask.IsValueCreated)
             {
                 var module = await moduleTask.Value;
-                await module.DisposeAsync();
+                if (module is not null)
+                {
+                    await module.DisposeAsync();
+                }
             }
         }
     }

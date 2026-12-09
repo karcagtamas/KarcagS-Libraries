@@ -11,7 +11,7 @@
     </TitleContent>
     <DialogContent>
         <div style="min-width: @(MinWidth)px;">
-            <MudForm @ref="Form" IsTouchedChanged="@HandleTouchedChanged" IsValidChanged="@HandleValidChanged">
+            <MudForm @ref="Form">
                 <LoadingBox IsLoading="Loading">
                     @ChildContent
                 </LoadingBox>
@@ -21,10 +21,15 @@
     <DialogActions>
         @if (ObjectHelper.IsNotNull(Remove) && IsEdit && !RemoveDisabled)
         {
-            <MudButton Color="Color.Error" OnClick="@Delete" Disabled="@(!CanDelete())">@LocalizationService.GetValue(LibraryLocalizer.EditorRemoveKey, "Remove")</MudButton>
+            <MudButton Color="Color.Error"
+                       OnClick="@Delete"
+                       Disabled="@(!CanDelete())">@LocalizationService.GetValue(LibraryLocalizer.EditorRemoveKey, "Remove")</MudButton>
         }
-        <MudButton OnClick="@Cancel">@LocalizationService.GetValue(LibraryLocalizer.EditorCancelKey, "Cancel")</MudButton>
-        <MudButton Color="Color.Primary" OnClick="@Save" Disabled="@(!CanSave())">@LocalizationService.GetValue(LibraryLocalizer.EditorSaveKey, "Save")</MudButton>
+        <MudButton
+            OnClick="@Cancel">@LocalizationService.GetValue(LibraryLocalizer.EditorCancelKey, "Cancel")</MudButton>
+        <MudButton Color="Color.Primary"
+                   OnClick="@Save"
+                   Disabled="@(!CanSave())">@LocalizationService.GetValue(LibraryLocalizer.EditorSaveKey, "Save")</MudButton>
     </DialogActions>
 </MudDialog>
 
@@ -98,15 +103,6 @@
                 ? LocalizationService.GetValue(LibraryLocalizer.EditorEditEntityKey, "Edit {0}", EntityName)
                 : LocalizationService.GetValue(LibraryLocalizer.EditorCreateEntityKey, "Create {0}", EntityName);
         }
-
-        StateHasChanged();
-    }
-
-    protected override void OnParametersSet()
-    {
-        base.OnParametersSet();
-
-        StateHasChanged();
     }
 
     private async Task Save()
